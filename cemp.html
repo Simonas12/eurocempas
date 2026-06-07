@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>EURO 2026 • Varžybos • Motobolas Skuodas</title>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7GCRDDDHCM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-7GCRDDDHCM');
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #ffcc00;
+            position: relative;
+            overflow-x: hidden;
+            background: #000;
+        }
+
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .video-background iframe {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100vw;
+            height: 100vh;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            z-index: -1;
+        }
+
+        .page-content {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(15px);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid rgba(255, 204, 0, 0.6);
+            z-index: 1000;
+            height: 120px;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ffcc00;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .logo img {
+            width: 90px;
+            height: auto;
+            display: block;
+        }
+
+        .page-title {
+            font-size: 50px;
+            text-align: center;
+            flex-grow: 1;
+            color: #ffcc00;
+            white-space: nowrap;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.9);
+        }
+
+        .page-title span {
+            color: white;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-shrink: 0;
+        }
+
+        .language-selector {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .lang-btn {
+            background: rgba(0, 0, 0, 0.5);
+            color: #ffcc00;
+            border: 1px solid rgba(255, 204, 0, 0.5);
+            padding: 6px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.85rem;
+            backdrop-filter: blur(5px);
+            text-transform: uppercase;
+        }
+
+        .lang-btn:hover {
+            background: rgba(255, 204, 0, 0.3);
+            color: #fff;
+            border-color: #ffcc00;
+        }
+
+        .lang-btn.active {
+            background: rgba(255, 204, 0, 0.8);
+            color: #000;
+            border-color: #ffcc00;
+            font-weight: 800;
+        }
+
+        .btn-start {
+            background-color: rgba(255, 204, 0, 0.8);
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            white-space: nowrap;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 204, 0, 0.3);
+            font-size: 1rem;
+        }
+
+        .btn-start:hover {
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+
+        main {
+            margin-top: 140px;
+            padding: 20px;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .content-section {
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(8px);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 204, 0, 0.4);
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #ffcc00;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9);
+        }
+
+        .section-subtitle {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #fff;
+            margin: 1.5rem 0 1rem;
+            text-align: center;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.9);
+        }
+
+        .competition-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .competition-table th {
+            background: rgba(255, 204, 0, 0.3);
+            color: #000;
+            padding: 15px;
+            text-align: left;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            border-bottom: 2px solid #ffcc00;
+        }
+
+        .competition-table td {
+            padding: 15px;
+            color: #fff;
+            border-bottom: 1px solid rgba(255, 204, 0, 0.2);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+        }
+
+        .competition-table tr:hover {
+            background: rgba(255, 204, 0, 0.1);
+        }
+
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .status-upcoming {
+            background: rgba(255, 204, 0, 0.3);
+            color: #ffcc00;
+        }
+
+        .teams-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .team-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 204, 0, 0.3);
+            border-radius: 10px;
+            padding: 25px 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px rgba(255, 204, 0, 0.3);
+            border-color: #ffcc00;
+        }
+
+        .team-flag {
+            width: 70px;
+            height: 47px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255, 204, 0, 0.3);
+        }
+
+        .team-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ffcc00;
+        }
+
+        .match-flag {
+            width: 24px;
+            height: 16px;
+            object-fit: cover;
+            border-radius: 2px;
+            vertical-align: middle;
+            margin: 0 5px;
+            border: 1px solid rgba(255, 204, 0, 0.2);
+        }
+
+        .groups-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .group-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 204, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .group-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #ffcc00;
+            margin-bottom: 15px;
+            text-align: center;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+        }
+
+        .standings-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        .standings-table th {
+            background: rgba(255, 204, 0, 0.2);
+            padding: 10px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #ffcc00;
+            font-weight: 700;
+        }
+
+        .standings-table td {
+            padding: 10px;
+            text-align: center;
+            color: #fff;
+            border-bottom: 1px solid rgba(255, 204, 0, 0.1);
+        }
+
+        .standings-table tr:hover {
+            background: rgba(255, 204, 0, 0.08);
+        }
+
+        .standings-flag {
+            width: 20px;
+            height: 14px;
+            object-fit: cover;
+            border-radius: 2px;
+            vertical-align: middle;
+            margin-right: 5px;
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(8px);
+            color: #ffcc00;
+            text-align: center;
+            padding: 1.8rem;
+            font-size: 0.95rem;
+            border-top: 1px solid rgba(255, 204, 0, 0.4);
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 767px) {
+            header {
+                padding: 10px;
+                height: auto;
+                min-height: 100px;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .logo img { width: 50px; }
+            .page-title { font-size: 20px; order: 2; width: 100%; }
+            .header-right { gap: 8px; }
+            .language-selector { gap: 4px; }
+            .lang-btn { padding: 4px 6px; font-size: 0.7rem; }
+            .btn-start { padding: 6px 10px; font-size: 0.8rem; }
+
+            main { margin-top: 160px; padding: 10px; }
+            .section-title { font-size: 1.5rem; }
+            .competition-table { font-size: 0.8rem; }
+            .competition-table th, .competition-table td { padding: 10px; }
+            .groups-grid { grid-template-columns: 1fr; }
+            .teams-grid { grid-template-columns: repeat(2, 1fr); }
+            .team-flag { width: 55px; height: 37px; }
+        }
+
+        @media (min-width: 768px) and (max-width: 1023px) {
+            header { height: 110px; padding: 12px 18px; }
+            .logo img { width: 70px; }
+            .page-title { font-size: 32px; }
+            main { margin-top: 130px; }
+            .groups-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (min-width: 1024px) {
+            header { height: 120px; padding: 15px 25px; }
+            .logo img { width: 90px; }
+            .page-title { font-size: 50px; }
+            main { margin-top: 140px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="video-background">
+        <iframe src="https://www.youtube.com/embed/V9XkfakFbhY?autoplay=1&mute=1&loop=1&playlist=V9XkfakFbhY&controls=0&showinfo=0&rel=0&disablekb=1&modestbranding=1&playsinline=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    </div>
+    <div class="overlay"></div>
+
+    <div class="page-content">
+        <header>
+            <div class="logo">
+                <img src="https://www.skuodomotobolas.lt/logo.png" alt="Skuodo Bartuva logo">
+            </div>
+            <div class="page-title">SKUODO<span>BARTUVA</span></div>
+            <div class="header-right">
+                <div class="language-selector">
+                    <button class="lang-btn active" onclick="changeLanguage('lt')" id="btn-lt">LT</button>
+                    <button class="lang-btn" onclick="changeLanguage('en')" id="btn-en">EN</button>
+                    <button class="lang-btn" onclick="changeLanguage('fr')" id="btn-fr">FR</button>
+                    <button class="lang-btn" onclick="changeLanguage('de')" id="btn-de">DE</button>
+                </div>
+                <a href="index.html" class="btn-start" data-translate="home">Pradžia</a>
+            </div>
+        </header>
+
+        <main>
+            <!-- Tvarkaraštis -->
+            <div class="content-section" id="schedule">
+                <h2 class="section-title" data-translate="scheduleTitle">VARŽYBŲ TVARKARAŠTIS</h2>
+                
+                <h3 class="section-subtitle" data-translate="seniorTitle">SUAUGUSIŲ KOMANDOS</h3>
+
+                <table class="competition-table">
+                    <thead>
+                        <tr>
+                            <th data-translate="thDate">Data</th>
+                            <th data-translate="thTime">Laikas</th>
+                            <th data-translate="thMatch">Rungtynės</th>
+                            <th data-translate="thStatus">Būsena</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2026-07-21</td>
+                            <td>14:00</td>
+                            <td>
+                                <img src="https://flagcdn.com/w40/lt.png" alt="Lietuva" class="match-flag"> Lietuva vs 
+                                <img src="https://flagcdn.com/w40/ua.png" alt="Ukraina" class="match-flag"> Ukraina
+                            </td>
+                            <td><span class="status-badge status-upcoming" data-translate="statusUpcoming">Laukiama</span></td>
+                        </tr>
+                        <tr>
+                            <td>2026-07-21</td>
+                            <td>17:00</td>
+                            <td>
+                                <img src="https://flagcdn.com/w40/de.png" alt="Vokietija" class="match-flag"> Vokietija vs 
+                                <img src="https://flagcdn.com/w40/fr.png" alt="Prancūzija" class="match-flag"> Prancūzija
+                            </td>
+                            <td><span class="status-badge status-upcoming" data-translate="statusUpcoming">Laukiama</span></td>
+                        </tr>
+                        <tr>
+                            <td>2026-07-22</td>
+                            <td>14:00</td>
+                            <td>
+                                <img src="https://flagcdn.com/w40/lt.png" alt="Lietuva" class="match-flag"> Lietuva vs 
+                                <img src="https://flagcdn.com/w40/nl.png" alt="Nyderlandai" class="match-flag"> Nyderlandai
+                            </td>
+                            <td><span class="status-badge status-upcoming" data-translate="statusUpcoming">Laukiama</span></td>
+                        </tr>
+                        <tr>
+                            <td>2026-07-22</td>
+                            <td>17:00</td>
+                            <td>
+                                <img src="https://flagcdn.com/w40/ua.png" alt="Ukraina" class="match-flag"> Ukraina vs 
+                                <img src="https://flagcdn.com/w40/de.png" alt="Vokietija" class="match-flag"> Vokietija
+                            </td>
+                            <td><span class="status-badge status-upcoming" data-translate="statusUpcoming">Laukiama</span></td>
+                        </tr>
+                        <tr>
+                            <td>2026-07-23</td>
+                            <td>14:00</td>
+                            <td>
+                                <img src="https://flagcdn.com/w40/fr.png" alt="Prancūzija" class="match-flag"> Prancūzija vs 
+                                <img src="https://flagcdn.com/w40/nl.png" alt="Nyderlandai" class="match-flag"> Nyderlandai
+                            </td>
+                            <td><span class="status-badge status-upcoming" data-translate="statusUpcoming">Laukiama</span></td>
+                        </tr>
+                        <tr>
+                            <td>2026-07-23</td>
+                            <td>17:00</td>
+                            <td>
+                                <img src="https://flagcdn.com/w40/lt.png" alt="Lietuva" class="match-flag"> Lietuva vs 
+                                <img src="https://flagcdn.com/w40/de.png" alt="Vokietija" class="match-flag"> Vokietija
+                            </td>
+                            <td><span class="status-badge status-upcoming" data-translate="statusUpcoming">Laukiama</span></td>
+                        </tr>
+                        <tr>
+                            <td>2026-07-24</td>
+                            <td>14:00</td>
+                            <td>
+                                <img src="https://flagcdn.com/w40/ua.png" alt="Ukraina" class="match-flag"> Ukraina vs 
+                                <img src="https://flagcdn.com/w40/fr.png" alt="Prancūzija" class="match-flag"> Prancūzija
+                            </td>
+                            <td><span class="status-badge status-upcoming" data-translate="statusUpcoming">Laukiama</span></td>
+                        </tr>
+                        <tr>
+                            <td>2026-07-24</td>
+                            <td>17:00</td>
+                            <td>
+                                <img src="https://flagcdn.com/w40/de.png" alt="Vokietija" class="match-flag"> Vokietija vs 
+                                <img src="https://flagcdn.com/w40/nl.png" alt="Nyderlandai" class="match-flag"> Nyderlandai
+                            </td>
+                            <td><span class="status-badge status-upcoming" data-translate="statusUpcoming">Laukiama</span></td>
+                        </tr>
+                        <tr>
+                            <td>2026-07-25</td>
+                            <td>15:00</td>
+                            <td data-translate="semiFinal1">1 vieta vs 4 vieta - Pusfinalis 1</td>
+                            <td><span class="status-badge status-upcoming" data-translate="statusUpcoming">Laukiama</span></td>
+                        </tr>
+                        <tr>
+                            <td>2026-07-25</td>
+                            <td>18:00</td>
+                            <td data-translate="semiFinal2">2 vieta vs 3 vieta - Pusfinalis 2</td>
+                            <td><span class="status-badge status-upcoming" data-translate="statusUpcoming">Laukiama</span></td>
+                        </tr>
+                        <tr>
+                            <td>2026-07-26</td>
+                            <td>15:00</td>
+                            <td data-translate="thirdPlace">Dėl 3 vietos</td>
+                            <td><span class="status-badge status-upcoming" data-translate="statusUpcoming">Laukiama</span></td>
+                        </tr>
+                        <tr>
+                            <td>2026-07-27</td>
+                            <td>17:00</td>
+                            <td data-translate="final">🏆 FINALAS</td>
+                            <td><span class="status-badge status-upcoming" data-translate="statusUpcoming">Laukiama</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 class="section-subtitle" data-translate="youthTitle">JAUNIMO KOMANDOS (U-18)</h3>
+
+                <table class="competition-table">
+                    <thead>
+                        <tr>
+                            <th data-translate="thDate">Data</th>
+                            <th data-translate="thTime">Laikas</th>
+                            <th data-translate="thMatch">Rungtynės</th>
+                            <th data-translate="thStatus">Būsena</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2026-07-21</td>
+                            <td>11:00</td>
+                            <td>
+                                <img src="https://flagcdn.com/w40/lt.png" alt="Lietuva" class="match-flag"> Lietuva U-18 vs 
+                                <img src="https://flagcdn.com/w40/de.png" alt="Vokietija" class="match-flag"> Vokietija U-18
+                            </td>
+                            <td><span class="status-badge status-upcoming" data-translate="statusUpcoming">Laukiama</span></td>
+                        </tr>
+                        <tr>
+                            <td>2026-07-21</td>
+                            <td>15:00</td>
+                            <td>
+                                <img src="https://flagcdn.com/w40/fr.png" alt="Prancūzija" class="match-flag"> Prancūzija U-18 vs 
+                                <img src="https://flagcdn.com/w40/nl.png" alt="Nyderlandai" class="match-flag"> Nyderlandai U-18
+                            </td>
+                            <td><span class="status-badge status-upcoming" data-translate="statusUpcoming">Laukiama</span></td>
+                        </tr>
+                        <tr>
+                            <td>2026-07-22</td>
+                            <td>11:00</td>
+                            <td>
+                                <img src="https://flagcdn.com/w40/lt.png" alt="Lietuva" class="match-flag"> Lietuva U-18 vs 
+                                <img src="https://flagcdn.com/w40/fr.png" alt="Prancūzija" class="match-flag"> Prancūzija U-18
+                            </td>
+                            <td><span class="status-badge status-upcoming" data-translate="statusUpcoming">Laukiama</span></td>
+                        </tr>
+                        <tr>
+                            <td>2026-07-22</td>
+                            <td>15:00</td>
+                            <td>
+                                <img src="https://flagcdn.com/w40/de.png" alt="Vokietija" class="match-flag"> Vokietija U-18 vs 
+                                <img src="https://flagcdn.com/w40/nl.png" alt="Nyderlandai" class="match-flag"> Nyderlandai U-18
+                            </td>
+                            <td><span class="status-badge status-upcoming" data-translate="statusUpcoming">Laukiama</span></td>
+                        </tr>
+                        <tr>
+                            <td>2026-07-23</td>
+                            <td>11:00</td>
+                            <td>
+                                <img src="https://flagcdn.com/w40/lt.png" alt="Lietuva" class="match-flag"> Lietuva U-18 vs 
+                                <img src="https://flagcdn.com/w40/nl.png" alt="Nyderlandai" class="match-flag"> Nyderlandai U-18
+                            </td>
+                            <td><span class="status-badge status-upcoming" data-translate="statusUpcoming">Laukiama</span></td>
+                        </tr>
+                        <tr>
+                            <td>2026-07-23</td>
+                            <td>15:00</td>
+                            <td>
+                                <img src="https://flagcdn.com/w40/de.png" alt="Vokietija" class="match-flag"> Vokietija U-18 vs 
+                                <img src="https://flagcdn.com/w40/fr.png" alt="Prancūzija" class="match-flag"> Prancūzija U-18
+                            </td>
+                            <td><span class="status-badge status-upcoming" data-translate="statusUpcoming">Laukiama</span></td>
+                        </tr>
+                        <tr>
+                            <td>2026-07-25</td>
+                            <td>12:00</td>
+                            <td data-translate="youthSemi1">1 vieta vs 4 vieta - Pusfinalis</td>
+                            <td><span class="status-badge status-upcoming" data-translate="statusUpcoming">Laukiama</span></td>
+                        </tr>
+                        <tr>
+                            <td>2026-07-25</td>
+                            <td>16:00</td>
+                            <td data-translate="youthSemi2">2 vieta vs 3 vieta - Pusfinalis</td>
+                            <td><span class="status-badge status-upcoming" data-translate="statusUpcoming">Laukiama</span></td>
+                        </tr>
+                        <tr>
+                            <td>2026-07-26</td>
+                            <td>12:00</td>
+                            <td data-translate="youthThird">Dėl 3 vietos</td>
+                            <td><span class="status-badge status-upcoming" data-translate="statusUpcoming">Laukiama</span></td>
+                        </tr>
+                        <tr>
+                            <td>2026-07-27</td>
+                            <td>13:00</td>
+                            <td data-translate="youthFinal">🏆 JAUNIMO FINALAS</td>
+                            <td><span class="status-badge status-upcoming" data-translate="statusUpcoming">Laukiama</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Grupės -->
+            <div class="content-section" id="groups">
+                <h2 class="section-title" data-translate="groupsTitle">GRUPĖS</h2>
+                
+                <h3 class="section-subtitle" data-translate="seniorGroups">SUAUGUSIŲ KOMANDOS</h3>
+                
+                <div class="groups-grid">
+                    <div class="group-card">
+                        <h3 class="group-title" data-translate="groupA">A GRUPĖ</h3>
+                        <table class="standings-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th data-translate="thTeam">Komanda</th>
+                                    <th data-translate="thGames">R</th>
+                                    <th data-translate="thWins">P</th>
+                                    <th data-translate="thDraws">L</th>
+                                    <th data-translate="thLosses">Pr</th>
+                                    <th data-translate="thGoals">Įv</th>
+                                    <th data-translate="thPoints">T</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td><img src="https://flagcdn.com/w40/lt.png" alt="Lietuva" class="standings-flag"> Lietuva</td>
+                                    <td>0</td><td>0</td><td>0</td><td>0</td><td>0:0</td><td>0</td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td><img src="https://flagcdn.com/w40/ua.png" alt="Ukraina" class="standings-flag"> Ukraina</td>
+                                    <td>0</td><td>0</td><td>0</td><td>0</td><td>0:0</td><td>0</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td><img src="https://flagcdn.com/w40/de.png" alt="Vokietija" class="standings-flag"> Vokietija</td>
+                                    <td>0</td><td>0</td><td>0</td><td>0</td><td>0:0</td><td>0</td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td><img src="https://flagcdn.com/w40/fr.png" alt="Prancūzija" class="standings-flag"> Prancūzija</td>
+                                    <td>0</td><td>0</td><td>0</td><td>0</td><td>0:0</td><td>0</td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td><img src="https://flagcdn.com/w40/nl.png" alt="Nyderlandai" class="standings-flag"> Nyderlandai</td>
+                                    <td>0</td><td>0</td><td>0</td><td>0</td><td>0:0</td><td>0</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <h3 class="section-subtitle" data-translate="youthGroups">JAUNIMO KOMANDOS (U-18)</h3>
+                
+                <div class="groups-grid">
+                    <div class="group-card">
+                        <h3 class="group-title" data-translate="groupYouth">JAUNIMO GRUPĖ</h3>
+                        <table class="standings-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th data-translate="thTeam">Komanda</th>
+                                    <th data-translate="thGames">R</th>
+                                    <th data-translate="thWins">P</th>
+                                    <th data-translate="thDraws">L</th>
+                                    <th data-translate="thLosses">Pr</th>
+                                    <th data-translate="thGoals">Įv</th>
+                                    <th data-translate="thPoints">T</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td><img src="https://flagcdn.com/w40/lt.png" alt="Lietuva" class="standings-flag"> Lietuva U-18</td>
+                                    <td>0</td><td>0</td><td>0</td><td>0</td><td>0:0</td><td>0</td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td><img src="https://flagcdn.com/w40/de.png" alt="Vokietija" class="standings-flag"> Vokietija U-18</td>
+                                    <td>0</td><td>0</td><td>0</td><td>0</td><td>0:0</td><td>0</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td><img src="https://flagcdn.com/w40/fr.png" alt="Prancūzija" class="standings-flag"> Prancūzija U-18</td>
+                                    <td>0</td><td>0</td><td>0</td><td>0</td><td>0:0</td><td>0</td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td><img src="https://flagcdn.com/w40/nl.png" alt="Nyderlandai" class="standings-flag"> Nyderlandai U-18</td>
+                                    <td>0</td><td>0</td><td>0</td><td>0</td><td>0:0</td><td>0</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Komandos -->
+            <div class="content-section" id="teams">
+                <h2 class="section-title" data-translate="teamsTitle">DALYVAUJANČIOS KOMANDOS</h2>
+                
+                <h3 class="section-subtitle" data-translate="seniorTeams">SUAUGUSIŲ KOMANDOS</h3>
+                
+                <div class="teams-grid">
+                    <div class="team-card">
+                        <img src="https://flagcdn.com/w160/lt.png" alt="Lietuva" class="team-flag">
+                        <div class="team-name">Lietuva</div>
+                    </div>
+                    <div class="team-card">
+                        <img src="https://flagcdn.com/w160/ua.png" alt="Ukraina" class="team-flag">
+                        <div class="team-name">Ukraina</div>
+                    </div>
+                    <div class="team-card">
+                        <img src="https://flagcdn.com/w160/de.png" alt="Vokietija" class="team-flag">
+                        <div class="team-name">Vokietija</div>
+                    </div>
+                    <div class="team-card">
+                        <img src="https://flagcdn.com/w160/fr.png" alt="Prancūzija" class="team-flag">
+                        <div class="team-name">Prancūzija</div>
+                    </div>
+                    <div class="team-card">
+                        <img src="https://flagcdn.com/w160/nl.png" alt="Nyderlandai" class="team-flag">
+                        <div class="team-name">Nyderlandai</div>
+                    </div>
+                </div>
+
+                <h3 class="section-subtitle" data-translate="youthTeams">JAUNIMO KOMANDOS (U-18)</h3>
+                
+                <div class="teams-grid">
+                    <div class="team-card">
+                        <img src="https://flagcdn.com/w160/lt.png" alt="Lietuva" class="team-flag">
+                        <div class="team-name">Lietuva U-18</div>
+                    </div>
+                    <div class="team-card">
+                        <img src="https://flagcdn.com/w160/de.png" alt="Vokietija" class="team-flag">
+                        <div class="team-name">Vokietija U-18</div>
+                    </div>
+                    <div class="team-card">
+                        <img src="https://flagcdn.com/w160/fr.png" alt="Prancūzija" class="team-flag">
+                        <div class="team-name">Prancūzija U-18</div>
+                    </div>
+                    <div class="team-card">
+                        <img src="https://flagcdn.com/w160/nl.png" alt="Nyderlandai" class="team-flag">
+                        <div class="team-name">Nyderlandai U-18</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div style="margin-bottom: 0.4rem;">© 2026 Skuodo motobolas. Visos teisės saugomos.</div>
+            <div>Lietuva – motobolo širdis. #Skuodas2026</div>
+        </footer>
+    </div>
+
+    <script>
+        const translations = {
+            lt: {
+                home: 'Pradžia',
+                scheduleTitle: 'VARŽYBŲ TVARKARAŠTIS',
+                seniorTitle: 'SUAUGUSIŲ KOMANDOS',
+                youthTitle: 'JAUNIMO KOMANDOS (U-18)',
+                thDate: 'Data',
+                thTime: 'Laikas',
+                thMatch: 'Rungtynės',
+                thStatus: 'Būsena',
+                statusUpcoming: 'Laukiama',
+                semiFinal1: '1 vieta vs 4 vieta - Pusfinalis 1',
+                semiFinal2: '2 vieta vs 3 vieta - Pusfinalis 2',
+                thirdPlace: 'Dėl 3 vietos',
+                final: '🏆 FINALAS',
+                youthSemi1: '1 vieta vs 4 vieta - Pusfinalis',
+                youthSemi2: '2 vieta vs 3 vieta - Pusfinalis',
+                youthThird: 'Dėl 3 vietos',
+                youthFinal: '🏆 JAUNIMO FINALAS',
+                groupsTitle: 'GRUPĖS',
+                seniorGroups: 'SUAUGUSIŲ KOMANDOS',
+                youthGroups: 'JAUNIMO KOMANDOS (U-18)',
+                groupA: 'A GRUPĖ',
+                groupYouth: 'JAUNIMO GRUPĖ',
+                thTeam: 'Komanda',
+                thGames: 'R',
+                thWins: 'P',
+                thDraws: 'L',
+                thLosses: 'Pr',
+                thGoals: 'Įv',
+                thPoints: 'T',
+                teamsTitle: 'DALYVAUJANČIOS KOMANDOS',
+                seniorTeams: 'SUAUGUSIŲ KOMANDOS',
+                youthTeams: 'JAUNIMO KOMANDOS (U-18)',
+                teamHost: 'Šeimininkė',
+                teamChampion: 'Dabartinė čempionė'
+            },
+            en: {
+                home: 'Home',
+                scheduleTitle: 'COMPETITION SCHEDULE',
+                seniorTitle: 'SENIOR TEAMS',
+                youthTitle: 'YOUTH TEAMS (U-18)',
+                thDate: 'Date',
+                thTime: 'Time',
+                thMatch: 'Match',
+                thStatus: 'Status',
+                statusUpcoming: 'Upcoming',
+                semiFinal1: '1st vs 4th - Semi-final 1',
+                semiFinal2: '2nd vs 3rd - Semi-final 2',
+                thirdPlace: '3rd Place',
+                final: '🏆 FINAL',
+                youthSemi1: '1st vs 4th - Semi-final',
+                youthSemi2: '2nd vs 3rd - Semi-final',
+                youthThird: '3rd Place',
+                youthFinal: '🏆 YOUTH FINAL',
+                groupsTitle: ' GROUPS',
+                seniorGroups: ' SENIOR TEAMS',
+                youthGroups: ' YOUTH TEAMS (U-18)',
+                groupA: 'GROUP A',
+                groupYouth: 'YOUTH GROUP',
+                thTeam: 'Team',
+                thGames: 'G',
+                thWins: 'W',
+                thDraws: 'D',
+                thLosses: 'L',
+                thGoals: 'GS',
+                thPoints: 'Pts',
+                teamsTitle: ' PARTICIPATING TEAMS',
+                seniorTeams: ' SENIOR TEAMS',
+                youthTeams: ' YOUTH TEAMS (U-18)',
+                teamHost: 'Host',
+                teamChampion: 'Current Champion'
+            },
+            fr: {
+                home: 'Accueil',
+                scheduleTitle: ' CALENDRIER DES MATCHS',
+                seniorTitle: ' ÉQUIPES SENIORS',
+                youthTitle: ' ÉQUIPES JEUNES (U-18)',
+                thDate: 'Date',
+                thTime: 'Heure',
+                thMatch: 'Match',
+                thStatus: 'Statut',
+                statusUpcoming: 'À venir',
+                semiFinal1: '1er vs 4e - Demi-finale 1',
+                semiFinal2: '2e vs 3e - Demi-finale 2',
+                thirdPlace: '3e place',
+                final: '🏆 FINALE',
+                youthSemi1: '1er vs 4e - Demi-finale',
+                youthSemi2: '2e vs 3e - Demi-finale',
+                youthThird: '3e place',
+                youthFinal: '🏆 FINALE JEUNES',
+                groupsTitle: ' GROUPES',
+                seniorGroups: ' ÉQUIPES SENIORS',
+                youthGroups: ' ÉQUIPES JEUNES (U-18)',
+                groupA: 'GROUPE A',
+                groupYouth: 'GROUPE JEUNES',
+                thTeam: 'Équipe',
+                thGames: 'M',
+                thWins: 'G',
+                thDraws: 'N',
+                thLosses: 'P',
+                thGoals: 'BM',
+                thPoints: 'Pts',
+                teamsTitle: ' ÉQUIPES PARTICIPANTES',
+                seniorTeams: ' ÉQUIPES SENIORS',
+                youthTeams: ' ÉQUIPES JEUNES (U-18)',
+                teamHost: 'Hôte',
+                teamChampion: 'Champion en titre'
+            },
+            de: {
+                home: 'Startseite',
+                scheduleTitle: ' SPIELPLAN',
+                seniorTitle: ' HERREN-TEAMS',
+                youthTitle: ' JUGEND-TEAMS (U-18)',
+                thDate: 'Datum',
+                thTime: 'Zeit',
+                thMatch: 'Spiel',
+                thStatus: 'Status',
+                statusUpcoming: 'Anstehend',
+                semiFinal1: '1. vs 4. - Halbfinale 1',
+                semiFinal2: '2. vs 3. - Halbfinale 2',
+                thirdPlace: '3. Platz',
+                final: '🏆 FINALE',
+                youthSemi1: '1. vs 4. - Halbfinale',
+                youthSemi2: '2. vs 3. - Halbfinale',
+                youthThird: '3. Platz',
+                youthFinal: '🏆 JUGEND-FINALE',
+                groupsTitle: ' GRUPPEN',
+                seniorGroups: ' HERREN-TEAMS',
+                youthGroups: ' JUGEND-TEAMS (U-18)',
+                groupA: 'GRUPPE A',
+                groupYouth: 'JUGEND-GRUPPE',
+                thTeam: 'Team',
+                thGames: 'Sp',
+                thWins: 'S',
+                thDraws: 'U',
+                thLosses: 'N',
+                thGoals: 'Tore',
+                thPoints: 'Pkt',
+                teamsTitle: ' TEILNEHMENDE TEAMS',
+                seniorTeams: ' HERREN-TEAMS',
+                youthTeams: ' JUGEND-TEAMS (U-18)',
+                teamHost: 'Gastgeber',
+                teamChampion: 'Aktueller Meister'
+            }
+        };
+
+        function changeLanguage(lang) {
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[lang] && translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById('btn-' + lang).classList.add('active');
+
+            localStorage.setItem('selectedLanguage', lang);
+            document.documentElement.lang = lang;
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('selectedLanguage') || 'lt';
+            changeLanguage(savedLang);
+        });
+    </script>
+</body>
+</html>

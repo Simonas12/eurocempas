@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>EURO 2026 • Motobolas Skuodas • Lietuva</title>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7GCRDDDHCM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-7GCRDDDHCM');
+    </script>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #ffcc00;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Video fonas */
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .video-background iframe {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100vw;
+            height: 100vh;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        /* Labai šviesus overlay - video beveik pilnai matomas */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            z-index: -1;
+        }
+
+        /* Puslapio turinio wrapper */
+        .page-content {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+        }
+
+        /* Header Styles - PADIDINTAS */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(15px);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid rgba(255, 204, 0, 0.6);
+            z-index: 1000;
+            height: 120px;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ffcc00;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .logo img {
+            width: 90px;
+            height: auto;
+            display: block;
+        }
+
+        .page-title {
+            font-size: 50px;
+            text-align: center;
+            flex-grow: 1;
+            color: #ffcc00;
+            white-space: nowrap;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.9);
+        }
+
+        .page-title span {
+            color: white;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-shrink: 0;
+        }
+
+        /* Kalbų pasirinkimo mygtukai */
+        .language-selector {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .lang-btn {
+            background: rgba(0, 0, 0, 0.5);
+            color: #ffcc00;
+            border: 1px solid rgba(255, 204, 0, 0.5);
+            padding: 6px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.85rem;
+            backdrop-filter: blur(5px);
+            text-transform: uppercase;
+        }
+
+        .lang-btn:hover {
+            background: rgba(255, 204, 0, 0.3);
+            color: #fff;
+            border-color: #ffcc00;
+        }
+
+        .lang-btn.active {
+            background: rgba(255, 204, 0, 0.8);
+            color: #000;
+            border-color: #ffcc00;
+            font-weight: 800;
+        }
+
+        .btn-start {
+            background-color: rgba(255, 204, 0, 0.8);
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            white-space: nowrap;
+            flex-shrink: 0;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 204, 0, 0.3);
+            font-size: 1rem;
+        }
+
+        .btn-start:hover {
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Main Content Wrapper */
+        main {
+            margin-top: 140px;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ffcc00;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #ffcc00;
+        }
+
+        p {
+            color: #fff;
+        }
+
+        /* Hero sekcija */
+        .hero-section {
+            position: relative;
+            border-radius: 10px;
+            overflow: visible;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 204, 0, 0.4);
+            margin-top: 10px;
+            background: rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(5px);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-section img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: contain;
+            max-height: 300px;
+            border-radius: 8px;
+            opacity: 0.85;
+        }
+
+        /* Kortelių stilius */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin: 30px 0;
+        }
+
+        .card {
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(8px);
+            border-radius: 15px;
+            padding: 1.8rem 1.5rem;
+            border: 1px solid rgba(255, 204, 0, 0.4);
+            transition: transform 0.2s, box-shadow 0.25s, background 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.8rem;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 30px rgba(255, 204, 0, 0.5);
+            background: rgba(0, 0, 0, 0.35);
+            border-color: rgba(255, 204, 0, 0.7);
+        }
+
+        .card-icon {
+            font-size: 2.4rem;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0.7rem;
+            border-radius: 18px;
+            color: #ffcc00;
+            border: 1px solid rgba(255, 204, 0, 0.4);
+            backdrop-filter: blur(5px);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffcc00;
+            margin: 0.2rem 0 0.1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9);
+        }
+
+        .card p {
+            color: #fff;
+            font-size: 1rem;
+            line-height: 1.5;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.9);
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+            color: #fff;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.9);
+        }
+
+        .card ul li {
+            padding: 0.2rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card ul li::before {
+            content: "•";
+            color: #ffcc00;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Žemėlapio konteineris kortelėje */
+        .map-container {
+            width: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 204, 0, 0.4);
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .map-container:hover {
+            border-color: #ffcc00;
+            box-shadow: 0 0 15px rgba(255, 204, 0, 0.4);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 200px;
+            border: none;
+            display: block;
+        }
+
+        .map-container .map-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            z-index: 2;
+            cursor: pointer;
+        }
+
+        .map-container .map-hint {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #ffcc00;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            z-index: 3;
+            pointer-events: none;
+            border: 1px solid rgba(255, 204, 0, 0.4);
+        }
+
+        .card-address {
+            color: #fff;
+            font-size: 0.9rem;
+            text-align: center;
+            width: 100%;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.9);
+        }
+
+        /* Modal langas žemėlapio padidinimui */
+        .map-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .map-modal.active {
+            display: flex;
+        }
+
+        .map-modal-content {
+            position: relative;
+            width: 90%;
+            height: 80%;
+            max-width: 1200px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid #ffcc00;
+        }
+
+        .map-modal-content iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .map-modal-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            background: #ffcc00;
+            color: #000;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 2001;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .map-modal-close:hover {
+            background: #fff;
+            transform: scale(1.1);
+        }
+
+        /* Mygtukų stilius */
+        .action-btn {
+            background: rgba(255, 204, 0, 0.8);
+            border: 1px solid rgba(255, 204, 0, 0.3);
+            color: #000;
+            font-weight: 700;
+            padding: 0.8rem 2rem;
+            border-radius: 5px;
+            font-size: 1rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: 0.3s;
+            text-transform: uppercase;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+        }
+
+        .action-btn:hover {
+            background: rgba(255, 255, 255, 0.9);
+            color: #000;
+            box-shadow: 0 0 20px rgba(255, 204, 0, 0.6);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(8px);
+            color: #ffcc00;
+            text-align: center;
+            padding: 1.8rem;
+            font-size: 0.95rem;
+            border-top: 1px solid rgba(255, 204, 0, 0.4);
+            margin-top: 2rem;
+        }
+
+        footer div:last-child {
+            color: #eee;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 767px) {
+            header {
+                padding: 10px;
+                height: auto;
+                min-height: 100px;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .logo img {
+                width: 50px;
+            }
+
+            .page-title {
+                font-size: 20px;
+                order: 2;
+                width: 100%;
+            }
+
+            .header-right {
+                gap: 8px;
+            }
+
+            .language-selector {
+                gap: 4px;
+            }
+
+            .lang-btn {
+                padding: 4px 6px;
+                font-size: 0.7rem;
+            }
+
+            .btn-start {
+                padding: 6px 10px;
+                font-size: 0.8rem;
+            }
+
+            main {
+                margin-top: 160px;
+                padding: 10px;
+            }
+
+            .hero-section {
+                margin: 5px auto 15px;
+                max-width: 100%;
+            }
+
+            .hero-section img {
+                max-height: 200px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .card {
+                padding: 1.2rem;
+            }
+
+            .card h3 {
+                font-size: 1.3rem;
+            }
+
+            .map-container iframe {
+                height: 180px;
+            }
+
+            .map-modal-content {
+                width: 95%;
+                height: 70%;
+            }
+        }
+
+        @media (min-width: 768px) and (max-width: 1023px) {
+            header {
+                height: 110px;
+                padding: 12px 18px;
+            }
+
+            .logo img {
+                width: 70px;
+            }
+
+            .page-title {
+                font-size: 32px;
+            }
+
+            main {
+                margin-top: 130px;
+            }
+
+            .hero-section {
+                max-width: 600px;
+            }
+
+            .hero-section img {
+                max-height: 250px;
+            }
+
+            .info-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            header {
+                height: 120px;
+                padding: 15px 25px;
+            }
+
+            .logo img {
+                width: 90px;
+            }
+
+            .page-title {
+                font-size: 50px;
+            }
+
+            main {
+                margin-top: 140px;
+            }
+
+            .hero-section {
+                max-width: 700px;
+            }
+
+            .hero-section img {
+                max-height: 280px;
+            }
+
+            .info-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Video fonas iš YouTube -->
+    <div class="video-background">
+        <iframe 
+            src="https://www.youtube.com/embed/V9XkfakFbhY?autoplay=1&mute=1&loop=1&playlist=V9XkfakFbhY&controls=0&showinfo=0&rel=0&disablekb=1&modestbranding=1&playsinline=1"
+            frameborder="0" 
+            allow="autoplay; encrypted-media" 
+            allowfullscreen>
+        </iframe>
+    </div>
+    
+    <!-- Labai šviesus overlay - video beveik pilnai matomas -->
+    <div class="overlay"></div>
+
+    <!-- Žemėlapio modal -->
+    <div class="map-modal" id="mapModal">
+        <div class="map-modal-content">
+            <button class="map-modal-close" onclick="closeMapModal()">✕</button>
+            <iframe 
+                id="modalMapFrame"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2154.305123456789!2d21.5260!3d56.2690!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sSportinink%C5%B3%20g.%2017%2C%20Skuodas!5e0!3m2!1slt!2slt!4v1699123456789"
+                width="100%" 
+                height="100%" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </div>
+
+    <!-- Puslapio turinys -->
+    <div class="page-content">
+        <header>
+            <div class="logo">
+                <img src="https://www.skuodomotobolas.lt/logo.png" alt="Skuodo Bartuva logo">
+            </div>
+            <div class="page-title">SKUODO<span>BARTUVA</span></div>
+            <div class="header-right">
+                <div class="language-selector">
+                    <button class="lang-btn active" onclick="changeLanguage('lt')" id="btn-lt">LT</button>
+                    <button class="lang-btn" onclick="changeLanguage('en')" id="btn-en">EN</button>
+                    <button class="lang-btn" onclick="changeLanguage('fr')" id="btn-fr">FR</button>
+                    <button class="lang-btn" onclick="changeLanguage('de')" id="btn-de">DE</button>
+                </div>
+                <a href="index.html" class="btn-start" data-translate="home">Pradžia</a>
+            </div>
+        </header>
+
+        <main>
+            <!-- Hero su sumažintu motobolo viršeliu -->
+            <div class="hero-section">
+                <img src="http://www.skuodomotobolas.lt/Naujienos/Motobolas_FB_cover.png" alt="Motobolas Skuodas – Europos čempionatas 2026">
+            </div>
+
+            <!-- Informacinės kortelės -->
+            <div class="info-grid">
+                <!-- Bendra informacija -->
+                <div class="card">
+                    <div class="card-icon">ℹ️</div>
+                    <h3 data-translate="generalInfo">Bendra informacija</h3>
+                    <ul>
+                        <li data-translate="infoDate">Data: 2026 m. liepos 21-27 d.</li>
+                        <li data-translate="infoPlace">Vieta: Skuodas, Lietuva</li>
+                        <li data-translate="infoStadium">Stadionas: Skuodo motobolo stadionas</li>
+                        <li data-translate="infoOrganizer">Organizatorius: Lietuvos motobolo federacija</li>
+                        <li data-translate="infoTeams">Dalyvauja: 8 šalių rinktinės</li>
+                    </ul>
+                    <a href="#" class="action-btn" style="margin-top: auto;" data-translate="moreInfo">Daugiau info →</a>
+                </div>
+
+                <!-- Čempionatas -->
+                <div class="card">
+                    <div class="card-icon">🏆</div>
+                    <h3 data-translate="championship">Čempionatas</h3>
+                    <ul>
+                        <li data-translate="champType">Europos motobolo čempionatas</li>
+                        <li data-translate="champGroup">Grupės etapas: 21-24 d.</li>
+                        <li data-translate="champSemi">Pusfinaliai: 25 d.</li>
+                        <li data-translate="champFinal">Finalas: 27 d.</li>
+                        <li data-translate="champHost">Lietuvos rinktinė – šeimininkė</li>
+                    </ul>
+                    <a href="cemp.html" class="action-btn" style="margin-top: auto;" data-translate="schedule">Tvarkaraštis →</a>
+                </div>
+
+                <!-- Kaip atvykti - SU ŽEMĖLAPIU -->
+                <div class="card">
+                    <div class="card-icon">🚗</div>
+                    <h3 data-translate="howToArrive">Kaip atvykti</h3>
+                    <div class="map-container" onclick="openMapModal()">
+                        <div class="map-overlay"></div>
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2154.305123456789!2d21.5260!3d56.2690!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sSportinink%C5%B3%20g.%2017%2C%20Skuodas!5e0!3m2!1slt!2slt!4v1699123456789"
+                            width="100%" 
+                            height="200" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                        <div class="map-hint" data-translate="mapHint">🔍 Spustelėkite norėdami padidinti</div>
+                    </div>
+                    <p class="card-address">📍 Sportininkų g. 17, Skuodas</p>
+                </div>
+
+                <!-- Apgyvendinimas -->
+                <div class="card">
+                    <div class="card-icon">🏨</div>
+                    <h3 data-translate="accommodation">Apgyvendinimas</h3>
+                    <ul>
+                        <li data-translate="accomHotels">Viešbučiai Skuode ir apylinkėse</li>
+                        <li data-translate="accomGuesthouses">Svečių namai ir apartamentai</li>
+                        <li data-translate="accomReserve">Rekomenduojama rezervuoti iš anksto</li>
+                        <li data-translate="accomOffers">Specialūs pasiūlymai sirgaliams</li>
+                    </ul>
+                    <a href="apg.html" class="action-btn" style="margin-top: auto;" data-translate="reserve">Rezervuoti →</a>
+                </div>
+
+                <!-- Atributika -->
+                <div class="card">
+                    <div class="card-icon">👕</div>
+                    <h3 data-translate="merchandise">Atributika</h3>
+                    <ul>
+                        <li data-translate="merchShirts">Oficialūs čempionato marškinėliai</li>
+                        <li data-translate="merchLithuania">Lietuvos rinktinės atributika</li>
+                        <li data-translate="merchSouvenirs">Suvenyrai su Euro 2026 logotipu</li>
+                        <li data-translate="merchFlags">Vėliavos, šalikai, kepurės</li>
+                    </ul>
+                    <a href="#" class="action-btn" style="margin-top: auto;" data-translate="shop">Parduotuvė →</a>
+                </div>
+
+                <!-- Bilietai -->
+                <div class="card">
+                    <div class="card-icon">🎫</div>
+                    <h3 data-translate="tickets">Bilietai</h3>
+                    <ul>
+                        <li data-translate="ticketVip">VIP bilietai: nuo 50€</li>
+                        <li data-translate="ticketStandard">Standartiniai: nuo 15€</li>
+                        <li data-translate="ticketFamily">Šeimos bilietai: nuo 35€</li>
+                        <li data-translate="ticketKids">Vaikams iki 12 m. – nemokamai</li>
+                        <li data-translate="ticketGroup">Grupėms taikomos nuolaidos</li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div style="margin-bottom: 0.4rem;" data-translate="footerRights">© 2026 Skuodo motobolas. Visos teisės saugomos.</div>
+            <div data-translate="footerHashtag">Lietuva – motobolo širdis. #Skuodas2026</div>
+        </footer>
+    </div>
+
+    <script>
+        // Tikslios Google Maps nuorodos su adresu
+        const mapEmbedUrl = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2154.305123456789!2d21.5260!3d56.2690!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sSportinink%C5%B3%20g.%2017%2C%20Skuodas!5e0!3m2!1slt!2slt!4v1699123456789';
+        
+        // Alternatyvi nuoroda su paieškos terminu
+        const mapSearchUrl = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2154.305123456789!2d21.5260!3d56.2690!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zU3BvcnRpbmlua8WzIGcuIDE3LCBTa3VvZGFz!5e0!3m2!1slt!2slt!4v1699123456789';
+
+        // Žemėlapio modal funkcijos
+        function openMapModal() {
+            document.getElementById('mapModal').classList.add('active');
+            // Atnaujinti modalo žemėlapį su tiksliu adresu
+            document.getElementById('modalMapFrame').src = mapSearchUrl;
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMapModal() {
+            document.getElementById('mapModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Uždaryti modal paspaudus ant fono
+        document.getElementById('mapModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeMapModal();
+            }
+        });
+
+        // Uždaryti modal su Escape klavišu
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeMapModal();
+            }
+        });
+
+        // Daugiakalbis vertimų objektas
+        const translations = {
+            lt: {
+                home: 'Pradžia',
+                generalInfo: 'Bendra informacija',
+                infoDate: 'Data: 2026 m. liepos 21-27 d.',
+                infoPlace: 'Vieta: Skuodas, Lietuva',
+                infoStadium: 'Stadionas: Skuodo motobolo stadionas',
+                infoOrganizer: 'Organizatorius: Lietuvos motobolo federacija',
+                infoTeams: 'Dalyvauja: 8 šalių rinktinės',
+                moreInfo: 'Daugiau info →',
+                championship: 'Čempionatas',
+                champType: 'Europos motobolo čempionatas',
+                champGroup: 'Grupės etapas: 21-24 d.',
+                champSemi: 'Pusfinaliai: 25 d.',
+                champFinal: 'Finalas: 27 d.',
+                champHost: 'Lietuvos rinktinė – šeimininkė',
+                schedule: 'Tvarkaraštis →',
+                howToArrive: 'Kaip atvykti',
+                mapHint: '🔍 Spustelėkite norėdami padidinti',
+                accommodation: 'Apgyvendinimas',
+                accomHotels: 'Viešbučiai Skuode ir apylinkėse',
+                accomGuesthouses: 'Svečių namai ir apartamentai',
+                accomReserve: 'Rekomenduojama rezervuoti iš anksto',
+                accomOffers: 'Specialūs pasiūlymai sirgaliams',
+                reserve: 'Rezervuoti →',
+                merchandise: 'Atributika',
+                merchShirts: 'Oficialūs čempionato marškinėliai',
+                merchLithuania: 'Lietuvos rinktinės atributika',
+                merchSouvenirs: 'Suvenyrai su Euro 2026 logotipu',
+                merchFlags: 'Vėliavos, šalikai, kepurės',
+                shop: 'Parduotuvė →',
+                tickets: 'Bilietai',
+                ticketVip: 'VIP bilietai: nuo 50€',
+                ticketStandard: 'Standartiniai: nuo 15€',
+                ticketFamily: 'Šeimos bilietai: nuo 35€',
+                ticketKids: 'Vaikams iki 12 m. – nemokamai',
+                ticketGroup: 'Grupėms taikomos nuolaidos',
+                buy: 'Pirkti →',
+                footerRights: '© 2026 Skuodo motobolas. Visos teisės saugomos.',
+                footerHashtag: 'Lietuva – motobolo širdis. #Skuodas2026'
+            },
+            en: {
+                home: 'Home',
+                generalInfo: 'General Information',
+                infoDate: 'Date: July 21-27, 2026',
+                infoPlace: 'Location: Skuodas, Lithuania',
+                infoStadium: 'Stadium: Skuodas Motoboll Stadium',
+                infoOrganizer: 'Organizer: Lithuanian Motoboll Federation',
+                infoTeams: 'Participants: 8 national teams',
+                moreInfo: 'More info →',
+                championship: 'Championship',
+                champType: 'European Motoboll Championship',
+                champGroup: 'Group stage: 21-24',
+                champSemi: 'Semi-finals: 25th',
+                champFinal: 'Final: 27th',
+                champHost: 'Lithuanian team – host nation',
+                schedule: 'Schedule →',
+                howToArrive: 'How to Arrive',
+                mapHint: '🔍 Click to enlarge',
+                accommodation: 'Accommodation',
+                accomHotels: 'Hotels in Skuodas and surroundings',
+                accomGuesthouses: 'Guesthouses and apartments',
+                accomReserve: 'Advance reservation recommended',
+                accomOffers: 'Special offers for fans',
+                reserve: 'Reserve →',
+                merchandise: 'Merchandise',
+                merchShirts: 'Official championship t-shirts',
+                merchLithuania: 'Lithuanian team merchandise',
+                merchSouvenirs: 'Souvenirs with Euro 2026 logo',
+                merchFlags: 'Flags, scarves, caps',
+                shop: 'Shop →',
+                tickets: 'Tickets',
+                ticketVip: 'VIP tickets: from 50€',
+                ticketStandard: 'Standard: from 15€',
+                ticketFamily: 'Family tickets: from 35€',
+                ticketKids: 'Children under 12 – free',
+                ticketGroup: 'Group discounts available',
+                buy: 'Buy →',
+                footerRights: '© 2026 Skuodas Motoboll. All rights reserved.',
+                footerHashtag: 'Lithuania – heart of motoboll. #Skuodas2026'
+            },
+            fr: {
+                home: 'Accueil',
+                generalInfo: 'Informations générales',
+                infoDate: 'Date : 21-27 juillet 2026',
+                infoPlace: 'Lieu : Skuodas, Lituanie',
+                infoStadium: 'Stade : Stade de Moto-Ball de Skuodas',
+                infoOrganizer: 'Organisateur : Fédération Lituanienne de Moto-Ball',
+                infoTeams: 'Participants : 8 équipes nationales',
+                moreInfo: 'Plus d\'info →',
+                championship: 'Championnat',
+                champType: 'Championnat Européen de Moto-Ball',
+                champGroup: 'Phase de groupes : 21-24',
+                champSemi: 'Demi-finales : 25',
+                champFinal: 'Finale : 27',
+                champHost: 'Équipe lituanienne – pays hôte',
+                schedule: 'Calendrier →',
+                howToArrive: 'Comment venir',
+                mapHint: '🔍 Cliquez pour agrandir',
+                accommodation: 'Hébergement',
+                accomHotels: 'Hôtels à Skuodas et environs',
+                accomGuesthouses: 'Maisons d\'hôtes et appartements',
+                accomReserve: 'Réservation anticipée recommandée',
+                accomOffers: 'Offres spéciales pour les supporters',
+                reserve: 'Réserver →',
+                merchandise: 'Articles officiels',
+                merchShirts: 'T-shirts officiels du championnat',
+                merchLithuania: 'Articles de l\'équipe lituanienne',
+                merchSouvenirs: 'Souvenirs avec logo Euro 2026',
+                merchFlags: 'Drapeaux, écharpes, casquettes',
+                shop: 'Boutique →',
+                tickets: 'Billets',
+                ticketVip: 'Billets VIP : à partir de 50€',
+                ticketStandard: 'Standard : à partir de 15€',
+                ticketFamily: 'Billets famille : à partir de 35€',
+                ticketKids: 'Enfants de moins de 12 ans – gratuit',
+                ticketGroup: 'Réductions pour les groupes',
+                buy: 'Acheter →',
+                footerRights: '© 2026 Moto-Ball Skuodas. Tous droits réservés.',
+                footerHashtag: 'Lituanie – cœur du moto-ball. #Skuodas2026'
+            },
+            de: {
+                home: 'Startseite',
+                generalInfo: 'Allgemeine Informationen',
+                infoDate: 'Datum: 21.–27. Juli 2026',
+                infoPlace: 'Ort: Skuodas, Litauen',
+                infoStadium: 'Stadion: Skuodas Moto-Ball-Stadion',
+                infoOrganizer: 'Veranstalter: Litauischer Moto-Ball-Verband',
+                infoTeams: 'Teilnehmer: 8 Nationalmannschaften',
+                moreInfo: 'Mehr Info →',
+                championship: 'Meisterschaft',
+                champType: 'Europameisterschaft im Moto-Ball',
+                champGroup: 'Gruppenphase: 21.–24.',
+                champSemi: 'Halbfinale: 25.',
+                champFinal: 'Finale: 27.',
+                champHost: 'Litauische Mannschaft – Gastgeber',
+                schedule: 'Zeitplan →',
+                howToArrive: 'Anreise',
+                mapHint: '🔍 Zum Vergrößern klicken',
+                accommodation: 'Unterkunft',
+                accomHotels: 'Hotels in Skuodas und Umgebung',
+                accomGuesthouses: 'Gästehäuser und Apartments',
+                accomReserve: 'Vorausbuchung empfohlen',
+                accomOffers: 'Sonderangebote für Fans',
+                reserve: 'Reservieren →',
+                merchandise: 'Fanartikel',
+                merchShirts: 'Offizielle Meisterschafts-T-Shirts',
+                merchLithuania: 'Litauische Mannschaftsartikel',
+                merchSouvenirs: 'Souvenirs mit Euro 2026 Logo',
+                merchFlags: 'Fahnen, Schals, Kappen',
+                shop: 'Shop →',
+                tickets: 'Tickets',
+                ticketVip: 'VIP-Tickets: ab 50€',
+                ticketStandard: 'Standard: ab 15€',
+                ticketFamily: 'Familientickets: ab 35€',
+                ticketKids: 'Kinder unter 12 – kostenlos',
+                ticketGroup: 'Gruppenrabatte verfügbar',
+                buy: 'Kaufen →',
+                footerRights: '© 2026 Skuodas Moto-Ball. Alle Rechte vorbehalten.',
+                footerHashtag: 'Litauen – Herz des Moto-Balls. #Skuodas2026'
+            }
+        };
+
+        // Kalbos keitimo funkcija
+        function changeLanguage(lang) {
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[lang] && translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById('btn-' + lang).classList.add('active');
+
+            localStorage.setItem('selectedLanguage', lang);
+            document.documentElement.lang = lang;
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('selectedLanguage') || 'lt';
+            changeLanguage(savedLang);
+        });
+    </script>
+</body>
+</html>

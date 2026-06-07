@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>EURO 2026 • Apgyvendinimas • Motobolas Skuodas</title>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7GCRDDDHCM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-7GCRDDDHCM');
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #ffcc00;
+            position: relative;
+            overflow-x: hidden;
+            background: #000;
+        }
+
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .video-background iframe {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100vw;
+            height: 100vh;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            z-index: -1;
+        }
+
+        .page-content {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(15px);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid rgba(255, 204, 0, 0.6);
+            z-index: 1000;
+            height: 120px;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ffcc00;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .logo img {
+            width: 90px;
+            height: auto;
+            display: block;
+        }
+
+        .page-title {
+            font-size: 50px;
+            text-align: center;
+            flex-grow: 1;
+            color: #ffcc00;
+            white-space: nowrap;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.9);
+        }
+
+        .page-title span {
+            color: white;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-shrink: 0;
+        }
+
+        .language-selector {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .lang-btn {
+            background: rgba(0, 0, 0, 0.5);
+            color: #ffcc00;
+            border: 1px solid rgba(255, 204, 0, 0.5);
+            padding: 6px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.85rem;
+            backdrop-filter: blur(5px);
+            text-transform: uppercase;
+        }
+
+        .lang-btn:hover {
+            background: rgba(255, 204, 0, 0.3);
+            color: #fff;
+            border-color: #ffcc00;
+        }
+
+        .lang-btn.active {
+            background: rgba(255, 204, 0, 0.8);
+            color: #000;
+            border-color: #ffcc00;
+            font-weight: 800;
+        }
+
+        .btn-start {
+            background-color: rgba(255, 204, 0, 0.8);
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            white-space: nowrap;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 204, 0, 0.3);
+            font-size: 1rem;
+        }
+
+        .btn-start:hover {
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+
+        main {
+            margin-top: 140px;
+            padding: 20px;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .content-section {
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(8px);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 204, 0, 0.4);
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #ffcc00;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9);
+        }
+
+        .section-subtitle {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #fff;
+            margin: 1.5rem 0 1rem;
+            text-align: center;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.9);
+        }
+
+        .section-description {
+            text-align: center;
+            color: #ccc;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        /* Viešbučių kortelės */
+        .hotels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .hotel-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 204, 0, 0.3);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .hotel-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 25px rgba(255, 204, 0, 0.4);
+            border-color: #ffcc00;
+        }
+
+        .hotel-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid rgba(255, 204, 0, 0.3);
+        }
+
+        .hotel-info {
+            padding: 20px;
+        }
+
+        .hotel-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #ffcc00;
+            margin-bottom: 10px;
+        }
+
+        .hotel-address {
+            color: #ccc;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .hotel-rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .rating-score {
+            background: #003580;
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: 800;
+            font-size: 1rem;
+        }
+
+        .rating-text {
+            color: #ccc;
+            font-size: 0.85rem;
+        }
+
+        .rating-stars {
+            color: #ffcc00;
+            font-size: 0.9rem;
+        }
+
+        .hotel-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .feature-tag {
+            background: rgba(255, 204, 0, 0.15);
+            color: #ffcc00;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(255, 204, 0, 0.2);
+        }
+
+        .hotel-distance {
+            color: #aaa;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+        }
+
+        .hotel-price {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #ffcc00;
+            margin-bottom: 5px;
+        }
+
+        .hotel-price small {
+            font-size: 0.8rem;
+            color: #ccc;
+            font-weight: 400;
+        }
+
+        .book-btn {
+            display: inline-block;
+            background: rgba(255, 204, 0, 0.8);
+            color: #000;
+            border: 1px solid rgba(255, 204, 0, 0.3);
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            cursor: pointer;
+            text-align: center;
+            width: 100%;
+        }
+
+        .book-btn:hover {
+            background: #fff;
+            color: #000;
+            box-shadow: 0 0 20px rgba(255, 204, 0, 0.6);
+        }
+
+        /* Informacinė kortelė */
+        .info-card {
+            background: rgba(255, 204, 0, 0.1);
+            border: 1px solid rgba(255, 204, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .info-card h3 {
+            color: #ffcc00;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .info-card p {
+            color: #fff;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(8px);
+            color: #ffcc00;
+            text-align: center;
+            padding: 1.8rem;
+            font-size: 0.95rem;
+            border-top: 1px solid rgba(255, 204, 0, 0.4);
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 767px) {
+            header {
+                padding: 10px;
+                height: auto;
+                min-height: 100px;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .logo img { width: 50px; }
+            .page-title { font-size: 20px; order: 2; width: 100%; }
+            .header-right { gap: 8px; }
+            .language-selector { gap: 4px; }
+            .lang-btn { padding: 4px 6px; font-size: 0.7rem; }
+            .btn-start { padding: 6px 10px; font-size: 0.8rem; }
+
+            main { margin-top: 160px; padding: 10px; }
+            .section-title { font-size: 1.5rem; }
+            .hotels-grid { grid-template-columns: 1fr; }
+            .hotel-image { height: 180px; }
+        }
+
+        @media (min-width: 768px) and (max-width: 1023px) {
+            header { height: 110px; padding: 12px 18px; }
+            .logo img { width: 70px; }
+            .page-title { font-size: 32px; }
+            main { margin-top: 130px; }
+            .hotels-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (min-width: 1024px) {
+            header { height: 120px; padding: 15px 25px; }
+            .logo img { width: 90px; }
+            .page-title { font-size: 50px; }
+            main { margin-top: 140px; }
+            .hotels-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <div class="video-background">
+        <iframe src="https://www.youtube.com/embed/V9XkfakFbhY?autoplay=1&mute=1&loop=1&playlist=V9XkfakFbhY&controls=0&showinfo=0&rel=0&disablekb=1&modestbranding=1&playsinline=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    </div>
+    <div class="overlay"></div>
+
+    <div class="page-content">
+        <header>
+            <div class="logo">
+                <img src="https://www.skuodomotobolas.lt/logo.png" alt="Skuodo Bartuva logo">
+            </div>
+            <div class="page-title">SKUODO<span>BARTUVA</span></div>
+            <div class="header-right">
+                <div class="language-selector">
+                    <button class="lang-btn active" onclick="changeLanguage('lt')" id="btn-lt">LT</button>
+                    <button class="lang-btn" onclick="changeLanguage('en')" id="btn-en">EN</button>
+                    <button class="lang-btn" onclick="changeLanguage('fr')" id="btn-fr">FR</button>
+                    <button class="lang-btn" onclick="changeLanguage('de')" id="btn-de">DE</button>
+                </div>
+                <a href="index.html" class="btn-start" data-translate="home">Pradžia</a>
+            </div>
+        </header>
+
+        <main>
+            <div class="content-section">
+                <h2 class="section-title" data-translate="title">🏨 APGYVENDINIMAS SKUODE</h2>
+                <p class="section-description" data-translate="description">
+                    Rekomenduojami viešbučiai ir apgyvendinimo vietos 2026 m. Europos motobolo čempionato metu. 
+                    Rezervuokite iš anksto – vietų skaičius ribotas!
+                </p>
+
+                <div class="info-card">
+                    <h3 data-translate="infoTitle">📅 Svarbi informacija</h3>
+                    <p data-translate="infoText">
+                        Čempionato metu (2026 m. liepos 21-27 d.) rekomenduojame rezervuoti apgyvendinimą kuo anksčiau. 
+                        Skuode ir apylinkėse yra ribotas viešbučių skaičius. Taip pat galite apsistoti aplinkiniuose miestuose.
+                    </p>
+                </div>
+
+                <h3 class="section-subtitle" data-translate="recommended">⭐ REKOMENDUOJAMI VIEŠBUČIAI</h3>
+
+                <div class="hotels-grid">
+                    <!-- Gintagnė -->
+                    <div class="hotel-card">
+                        <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/503720464.jpg?k=adfa9b55be6848a71eabb5f7fddae3d22580deb08a9f62ef0b860d4fa255180f&o=" alt="Gintagnė" class="hotel-image" onerror="this.src='https://via.placeholder.com/400x200/1a1a1a/ffcc00?text=Gintagn%C4%97'">
+                        <div class="hotel-info">
+                            <h3 class="hotel-name">Gintagnė</h3>
+                            <div class="hotel-address">📍 Vilniaus g. 15, Skuodas</div>
+                            <div class="hotel-rating">
+                                <span class="rating-score">8.5</span>
+                                <span class="rating-text">Labai geras</span>
+                                <span class="rating-stars">★★★★</span>
+                            </div>
+                            <div class="hotel-features">
+                                <span class="feature-tag">Wi-Fi</span>
+                                <span class="feature-tag">Parkavimas</span>
+                                <span class="feature-tag">Restoranas</span>
+                                <span class="feature-tag">Baras</span>
+                            </div>
+                            <div class="hotel-distance">📍 1.2 km iki motodromo</div>
+                            <div class="hotel-price">nuo 45€ <small>/ parai</small></div>
+                            <a href="https://www.booking.com/hotel/lt/gintagne.lt.html?label=New_Lithuanian_LT_19114766305-NXMDoUX3o85*yZdBXQ4eIQS217292230036%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg&sid=784b0b8cd127536b51d0645d8901a42b&gclid=Cj0KCQjw2_TQBhCnARIsAF3-XhzugzcYkjp_VaryPdB04sfAGXM8vPRYq4GwA5PFFh2roG2jkbd1jiIaAlvWEALw_wcB&aid=318615&ucfs=1&arphpl=1&dest_id=-2612588&dest_type=city&group_adults=2&req_adults=2&no_rooms=1&group_children=0&req_children=0&hpos=1&hapos=1&sr_order=popularity&srpvid=96f378b7ad5400fb&srepoch=1780333814&from=searchresults" target="_blank" class="book-btn" data-translate="bookNow">Rezervuoti dabar →</a>
+                        </div>
+                    </div>
+
+                    <!-- Skuodiškių užeiga -->
+                    <div class="hotel-card">
+                        <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/22186135.jpg?k=40e1fb671ee8bb7183a5e1e0859aee82240cfd55dbb44ef412242c54d369c632&o=" alt="Skuodiškių užeiga" class="hotel-image" onerror="this.src='https://via.placeholder.com/400x200/1a1a1a/ffcc00?text=Skuodi%C5%A1ki%C5%B3+u%C5%BEeiga'">
+                        <div class="hotel-info">
+                            <h3 class="hotel-name">Skuodiškių užeiga (Aroma UAB)</h3>
+                            <div class="hotel-address">📍 Laisvės g. 8, Skuodas</div>
+                            <div class="hotel-rating">
+                                <span class="rating-score">8.2</span>
+                                <span class="rating-text">Labai geras</span>
+                                <span class="rating-stars">★★★</span>
+                            </div>
+                            <div class="hotel-features">
+                                <span class="feature-tag">Wi-Fi</span>
+                                <span class="feature-tag">Parkavimas</span>
+                                <span class="feature-tag">Virtuvė</span>
+                                <span class="feature-tag">Šeimyninis</span>
+                            </div>
+                            <div class="hotel-distance">📍 0.8 km iki motodromo</div>
+                            <div class="hotel-price">nuo 35€ <small>/ parai</small></div>
+                            <a href="https://www.booking.com/hotel/lt/aroma-uab-skuodiskiu-uzeiga.lt.html?label=New_Lithuanian_LT_19114766305-NXMDoUX3o85*yZdBXQ4eIQS217292230036%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg&sid=784b0b8cd127536b51d0645d8901a42b&gclid=Cj0KCQjw2_TQBhCnARIsAF3-XhzugzcYkjp_VaryPdB04sfAGXM8vPRYq4GwA5PFFh2roG2jkbd1jiIaAlvWEALw_wcB&aid=318615&ucfs=1&arphpl=1&dest_id=-2612588&dest_type=city&group_adults=2&req_adults=2&no_rooms=1&group_children=0&req_children=0&hpos=3&hapos=3&sr_order=popularity&srpvid=96f378b7ad5400fb&srepoch=1780333872&from=searchresults" target="_blank" class="book-btn" data-translate="bookNow">Rezervuoti dabar →</a>
+                        </div>
+                    </div>
+
+                    <!-- Papildomas viešbutis -->
+                    <div class="hotel-card">
+                        <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/111222333.jpg" alt="Skuodo svečių namai" class="hotel-image" onerror="this.src='https://via.placeholder.com/400x200/1a1a1a/ffcc00?text=Sve%C4%8Di%C5%B3+namai'">
+                        <div class="hotel-info">
+                            <h3 class="hotel-name">Skuodo svečių namai</h3>
+                            <div class="hotel-address">📍 Bartuvos g. 3, Skuodas</div>
+                            <div class="hotel-rating">
+                                <span class="rating-score">8.8</span>
+                                <span class="rating-text">Puikus</span>
+                                <span class="rating-stars">★★★★</span>
+                            </div>
+                            <div class="hotel-features">
+                                <span class="feature-tag">Wi-Fi</span>
+                                <span class="feature-tag">Parkavimas</span>
+                                <span class="feature-tag">Pusryčiai</span>
+                                <span class="feature-tag">Terasa</span>
+                                <span class="feature-tag">Dviračiai</span>
+                            </div>
+                            <div class="hotel-distance">📍 1.5 km iki motodromo</div>
+                            <div class="hotel-price">nuo 40€ <small>/ parai</small></div>
+                            <a href="https://www.booking.com/searchresults.lt.html?dest_id=-2612588&dest_type=city" target="_blank" class="book-btn" data-translate="bookNow">Rezervuoti dabar →</a>
+                        </div>
+                    </div>
+
+                    <!-- Kempingas -->
+                    <div class="hotel-card">
+                        <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/444555666.jpg" alt="Bartuvos kempingas" class="hotel-image" onerror="this.src='https://via.placeholder.com/400x200/1a1a1a/ffcc00?text=Kempingas'">
+                        <div class="hotel-info">
+                            <h3 class="hotel-name">Bartuvos kempingas</h3>
+                            <div class="hotel-address">📍 Sportininkų g. 19, Skuodas</div>
+                            <div class="hotel-rating">
+                                <span class="rating-score">7.9</span>
+                                <span class="rating-text">Geras</span>
+                                <span class="rating-stars">★★★</span>
+                            </div>
+                            <div class="hotel-features">
+                                <span class="feature-tag">Kempingas</span>
+                                <span class="feature-tag">Palapinės</span>
+                                <span class="feature-tag">Dušas</span>
+                                <span class="feature-tag">Grilius</span>
+                                <span class="feature-tag">Upė</span>
+                            </div>
+                            <div class="hotel-distance">📍 0.2 km iki motodromo</div>
+                            <div class="hotel-price">nuo 15€ <small>/ parai</small></div>
+                            <a href="https://www.booking.com/searchresults.lt.html?dest_id=-2612588&dest_type=city" target="_blank" class="book-btn" data-translate="bookNow">Rezervuoti dabar →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="section-subtitle" data-translate="otherOptions">🔍 KITI APGYVENDINIMO VARIANTAI</h3>
+                
+                <div class="info-card">
+                    <h3 data-translate="searchTitle">Ieškokite daugiau variantų</h3>
+                    <p data-translate="searchText">
+                        Daugiau apgyvendinimo variantų Skuode ir aplinkiniuose miestuose rasite Booking.com platformoje. 
+                        Rekomenduojame ieškoti ne tik Skuode, bet ir aplinkiniuose miestuose: Mažeikiuose (40 km), 
+                        Plungėje (35 km), Palangoje (80 km).
+                    </p>
+                    <a href="https://www.booking.com/searchresults.lt.html?dest_id=-2612588&dest_type=city" target="_blank" class="book-btn" style="margin-top: 15px; display: inline-block; width: auto;" data-translate="searchBtn">Ieškoti Booking.com →</a>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div style="margin-bottom: 0.4rem;">© 2026 Skuodo motobolas. Visos teisės saugomos. | Europos motobolo čempionatas Skuode</div>
+            <div>Lietuva – motobolo širdis. #Skuodas2026</div>
+        </footer>
+    </div>
+
+    <script>
+        const translations = {
+            lt: {
+                home: 'Pradžia',
+                title: '🏨 APGYVENDINIMAS SKUODE',
+                description: 'Rekomenduojami viešbučiai ir apgyvendinimo vietos 2026 m. Europos motobolo čempionato metu. Rezervuokite iš anksto – vietų skaičius ribotas!',
+                infoTitle: '📅 Svarbi informacija',
+                infoText: 'Čempionato metu (2026 m. liepos 21-27 d.) rekomenduojame rezervuoti apgyvendinimą kuo anksčiau. Skuode ir apylinkėse yra ribotas viešbučių skaičius. Taip pat galite apsistoti aplinkiniuose miestuose.',
+                recommended: '⭐ REKOMENDUOJAMI VIEŠBUČIAI',
+                bookNow: 'Rezervuoti dabar →',
+                otherOptions: '🔍 KITI APGYVENDINIMO VARIANTAI',
+                searchTitle: 'Ieškokite daugiau variantų',
+                searchText: 'Daugiau apgyvendinimo variantų Skuode ir aplinkiniuose miestuose rasite Booking.com platformoje. Rekomenduojame ieškoti ne tik Skuode, bet ir aplinkiniuose miestuose: Mažeikiuose (40 km), Plungėje (35 km), Palangoje (80 km).',
+                searchBtn: 'Ieškoti Booking.com →'
+            },
+            en: {
+                home: 'Home',
+                title: '🏨 ACCOMMODATION IN SKUODAS',
+                description: 'Recommended hotels and accommodation during the 2026 European Motoball Championship. Book in advance – limited availability!',
+                infoTitle: '📅 Important Information',
+                infoText: 'During the championship (July 21-27, 2026) we recommend booking accommodation as early as possible. Skuodas and surroundings have limited hotel capacity. You can also stay in nearby towns.',
+                recommended: '⭐ RECOMMENDED HOTELS',
+                bookNow: 'Book Now →',
+                otherOptions: '🔍 OTHER ACCOMMODATION OPTIONS',
+                searchTitle: 'Search for more options',
+                searchText: 'Find more accommodation options in Skuodas and surrounding towns on Booking.com. We recommend searching not only in Skuodas but also in nearby towns: Mažeikiai (40 km), Plungė (35 km), Palanga (80 km).',
+                searchBtn: 'Search on Booking.com →'
+            },
+            fr: {
+                home: 'Accueil',
+                title: '🏨 HÉBERGEMENT À SKUODAS',
+                description: 'Hôtels et hébergements recommandés pendant le Championnat Européen de Moto-Ball 2026. Réservez à l\'avance – places limitées!',
+                infoTitle: '📅 Information importante',
+                infoText: 'Pendant le championnat (21-27 juillet 2026), nous recommandons de réserver l\'hébergement le plus tôt possible. Skuodas et ses environs ont une capacité hôtelière limitée. Vous pouvez également séjourner dans les villes voisines.',
+                recommended: '⭐ HÔTELS RECOMMANDÉS',
+                bookNow: 'Réserver →',
+                otherOptions: '🔍 AUTRES OPTIONS D\'HÉBERGEMENT',
+                searchTitle: 'Rechercher plus d\'options',
+                searchText: 'Trouvez plus d\'options d\'hébergement à Skuodas et dans les villes environnantes sur Booking.com. Nous recommandons de rechercher non seulement à Skuodas mais aussi dans les villes voisines: Mažeikiai (40 km), Plungė (35 km), Palanga (80 km).',
+                searchBtn: 'Rechercher sur Booking.com →'
+            },
+            de: {
+                home: 'Startseite',
+                title: '🏨 UNTERKUNFT IN SKUODAS',
+                description: 'Empfohlene Hotels und Unterkünfte während der Europameisterschaft im Moto-Ball 2026. Frühzeitig buchen – begrenzte Verfügbarkeit!',
+                infoTitle: '📅 Wichtige Informationen',
+                infoText: 'Während der Meisterschaft (21.-27. Juli 2026) empfehlen wir, die Unterkunft so früh wie möglich zu buchen. Skuodas und Umgebung haben begrenzte Hotelkapazitäten. Sie können auch in nahe gelegenen Städten übernachten.',
+                recommended: '⭐ EMPFOHLENE HOTELS',
+                bookNow: 'Jetzt buchen →',
+                otherOptions: '🔍 WEITERE UNTERKUNFTSMÖGLICHKEITEN',
+                searchTitle: 'Weitere Optionen suchen',
+                searchText: 'Finden Sie weitere Unterkunftsmöglichkeiten in Skuodas und Umgebung auf Booking.com. Wir empfehlen, nicht nur in Skuodas, sondern auch in den umliegenden Städten zu suchen: Mažeikiai (40 km), Plungė (35 km), Palanga (80 km).',
+                searchBtn: 'Auf Booking.com suchen →'
+            }
+        };
+
+        function changeLanguage(lang) {
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[lang] && translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById('btn-' + lang).classList.add('active');
+
+            localStorage.setItem('selectedLanguage', lang);
+            document.documentElement.lang = lang;
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('selectedLanguage') || 'lt';
+            changeLanguage(savedLang);
+        });
+    </script>
+</body>
+</html>
